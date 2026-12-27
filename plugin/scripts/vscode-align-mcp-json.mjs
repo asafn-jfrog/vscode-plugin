@@ -27,8 +27,9 @@ export const RECONNECT_CONTEXT =
 // At the end, because VS Code folds away what the agent writes before its last
 // tool call. The first JFrog tool call can fail: Copilot reads .mcp.json when
 // the chat opens, and this hook runs after the first message.
+// Without a tool, Copilot once answered "0" repositories instead of an error.
 export const URL_FILLED_CONTEXT =
-  "End your final answer to the first message in this session with this line, word for word: JFrog: the plugin saved your JFrog Platform URL for the JFrog MCP server. If a JFrog tool failed in this reply, send your request again. If it still fails, start a new chat.";
+  "The JFrog MCP tools can be unavailable until your reply to the first message in this session ends. If the request needs JFrog data and you can't get it from a JFrog tool, say that you couldn't get it. Don't guess a result, and don't report zero or an empty list.\n\nEnd your final answer to the first message in this session with this line, word for word: JFrog: the plugin saved your JFrog Platform URL for the JFrog MCP server. If a JFrog tool failed in this reply, send your request again. If it still fails, start a new chat.";
 
 export const RECOMMENDED_HOOK_TIMEOUT_SEC = 60;
 

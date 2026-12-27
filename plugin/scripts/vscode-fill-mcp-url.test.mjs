@@ -121,7 +121,8 @@ test("session start writes the jf server's URL over the placeholder, with no AI 
   assert.equal(urlIn(plugin.mcpJson), "https://acme.example/mcp");
   // VS Code folds away what the agent writes before its last tool call, so the
   // line has to come at the end of the final answer.
-  assert.match(output.additionalContext, /^End your final answer /);
+  assert.match(output.additionalContext, /\n\nEnd your final answer /);
+  assert.match(output.additionalContext, /Don't guess a result/);
   assert.match(
     output.additionalContext,
     /send your request again\. If it still fails, start a new chat\.$/,

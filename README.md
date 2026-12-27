@@ -229,7 +229,7 @@ The hook leaves the file alone when:
 - The JFrog CLI isn't installed, or no server is configured.
 - Several servers are configured and none is the default. Run `jf config use <server-id>` to choose one.
 
-Copilot reads `.mcp.json` when a chat opens, and the hook runs only after your first message. JFrog tool calls in the first reply can therefore fail with `invalid MCP server URL`. In our tests on Windows and macOS, the new URL worked from the second message on. Send your request again, or start a new chat if it still fails. The agent is asked to end its first answer with this advice. To avoid the failed first call, set `JFROG_PLATFORM_URL`.
+Copilot reads `.mcp.json` when a chat opens, and the hook runs only after your first message. JFrog tool calls in the first reply can therefore fail with `invalid MCP server URL`. In our tests on Windows and macOS, the new URL worked from the second message on. Send your request again, or start a new chat if it still fails. The agent is asked to end its first answer with this advice. To avoid the failed first call, `/jfrog-init` saves your host in `JFROG_PLATFORM_URL`: in your shell startup file on macOS and Linux (zsh or bash), or in your user environment variables on Windows. Restart VS Code once so that it sees the variable. `/jfrog-init` never changes a value that you or your admin set.
 
 ### MCP server alignment
 
